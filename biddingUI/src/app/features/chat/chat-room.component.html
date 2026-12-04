@@ -1,0 +1,63 @@
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-sm btn-outline-secondary me-3" (click)="goBack()">
+                <i class="bi bi-arrow-left"></i>
+            </button>
+            <div>
+                <h4 class="mb-0">Auction {{ auctionId }}</h4>
+                @if (room) {
+                    <small class="text-muted">Final price: {{ room.finalPrice | currency }}</small>
+                }
+            </div>
+        </div>
+        <span class="text-muted small">
+            <span class="connection-dot" [ngClass]="connected ? 'online' : 'offline'"></span>
+            {{ connected ? 'Live' : 'Connecting…' }}
+        </span>
+    </div>
+
+    @if (loading) {
+        <div class="text-center mt-5">
+            <div class="spinner-border" role="status"></div>
+        </div>
+    } @else {
+        <div class="chat-window">
+            @if (!messages.length) {
+                <p class="text-center text-muted mt-4">No messages yet. Say hello!</p>
+            }
+            @for (message of messages; track message.id) {
+                <div class="d-flex flex-column" [class.align-items-end]="isMine(message)">
+                    <div class="bubble" [ngClass]="isMine(message) ? 'mine' : 'theirs'">
+                        @if (!isMine(message)) {
+                            <div class="sender-name">{{ message.senderName }}</div>
+                        }
+                        <div>{{ message.content }}</div>
+                        <div class="sent-at">{{ message.sentAt | date: 'shortTime' }}</div>
+                    </div>
+                </div>
+            }
+            <div #scrollAnchor></div>
+        </div>
+
+        <form class="d-flex gap-2 mt-3" (ngSubmit)="send()">
+            <input
+                type="text"
+                class="form-control"
+                placeholder="Type a message…"
+                maxlength="2000"
+                [(ngModel)]="draft"
+                name="draft"
+                [disabled]="!connected"
+                autocomplete="off"
+            />
+            <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="!connected || !draft.trim()"
+            >
+                <i class="bi bi-send"></i>
+            </button>
+        </form>
+    }
+</div>

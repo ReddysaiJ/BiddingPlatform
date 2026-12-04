@@ -43,3 +43,13 @@ __screenshots__/
 Thumbs.db
 
 /src/environments/
+
+*.css linguist-detectable=true
+*.dockerfile linguist-detectable=true
+*.env linguist-detectable=true
+*.jsx linguist-detectable=true
+*.properties linguist-detectable=true
+*.ts linguist-detectable=true
+*.txt linguist-detectable=true
+*.yaml linguist-detectable=true
+*.yml linguist-detectable=true

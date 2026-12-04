@@ -25,6 +25,16 @@ spring:
               filters:
                 - StripPrefix=0
 
+            - id: chat-http
+              uri: ${CHAT_URL:http://localhost:8090}
+              predicates:
+                - Path=/api/chat/**
+
+            - id: chat-ws
+              uri: ${CHAT_WS_URL:ws://localhost:8090}
+              predicates:
+                - Path=/ws/chat/**
+
             - id: realtime-http
               uri: ${REALTIME_URL:http://localhost:8088}
               predicates:
@@ -35,7 +45,7 @@ spring:
             - id: realtime-ws
               uri: ${REALTIME_WS_URL:ws://localhost:8088}
               predicates:
-                - Path=/ws/**
+                - Path=/ws/realtime/**
               filters:
                 - StripPrefix=0
 

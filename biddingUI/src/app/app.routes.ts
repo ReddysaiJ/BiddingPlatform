@@ -13,6 +13,8 @@ import { ProfileComponent } from './features/user/profile.component';
 import { HomeComponent } from './shared/components/home.component';
 import { WatchlistComponent } from './features/auction/watchlist.component';
 import { BidDetailComponent } from './features/bid/bid-detail.component';
+import { ChatRoomsListComponent } from './features/chat/chat-rooms-list.component';
+import { ChatRoomComponent } from './features/chat/chat-room.component';
 
 export const routes: Routes = [
     { path: 'login', component: LoginComponent },
@@ -32,6 +34,8 @@ export const routes: Routes = [
               canActivate: [RoleGuard, AuthGuard], data: { role: 'ROLE_SELLER' } },
             { path: 'my-bids', component: MyBidsComponent, canActivate: [AuthGuard] },
             { path: 'my-bids/:auctionId', component: BidDetailComponent, canActivate: [AuthGuard] },
+            { path: 'chat', component: ChatRoomsListComponent, canActivate: [AuthGuard] },
+            { path: 'chat/:auctionId', component: ChatRoomComponent, canActivate: [AuthGuard] },
             { path: 'profile', component: ProfileComponent, canActivate: [AuthGuard] },
         ],
     },

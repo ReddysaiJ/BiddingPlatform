@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitMQConfig {
 
-    public static final String WINNER_ROUTING_KEY = "auction.winner.declared";
+    public static final String WINNER_ROUTING_KEY = "auction.winner";
     public static final String CHAT_WINNER_QUEUE  = "chat.winner.declared";
 
     private final ApplicationProperties props;
